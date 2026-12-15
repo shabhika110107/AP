@@ -60,7 +60,7 @@ object Instructions {
                     flush(Step(Maneuver.ENTER_BUILDING, "Enter ${node.building} through ${prevNode.name ?: "the entrance"}", i, 0.0))
                 prevNode.building != null && node.building == null ->
                     flush(Step(Maneuver.EXIT_BUILDING, "Exit the building", i, 0.0))
-                isLast -> flush(Step(Maneuver.ARRIVE, "You have arrived at $destinationName", i, 0.0))
+                isLast -> flush(Step(Maneuver.ARRIVE, "Arrive at $destinationName", i, 0.0))
                 else -> {
                     val next = g.nodes.getValue(r.nodeIds[i + 1])
                     if (next.floor != node.floor && r.arcs[i].edge.type != EdgeType.PATH) continue
@@ -71,7 +71,7 @@ object Instructions {
                 }
             }
         }
-        if (steps.last().maneuver != Maneuver.ARRIVE) steps += Step(Maneuver.ARRIVE, "You have arrived at $destinationName", r.nodeIds.lastIndex, acc)
+        if (steps.last().maneuver != Maneuver.ARRIVE) steps += Step(Maneuver.ARRIVE, "Arrive at $destinationName", r.nodeIds.lastIndex, acc)
         return steps
     }
 }
