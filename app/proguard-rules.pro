@@ -1,0 +1,6 @@
+-keep class org.maplibre.** { *; }
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.ap.core.**$$serializer { *; }
+-keepclassmembers class com.ap.core.** { *** Companion; }
+-keepclasseswithmembers class com.ap.core.** { kotlinx.serialization.KSerializer serializer(...); }
+-dontwarn org.maplibre.**

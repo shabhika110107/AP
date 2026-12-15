@@ -121,3 +121,22 @@ class SearchTest {
         assertTrue(Search.search(places, "zzzzzz").isEmpty())
     }
 }
+
+class CampusTest {
+    private val campus = Campus.parse(javaClass.getResource("/campus.json")!!.readText())
+    @Test fun fixtureIsValidAndFlaggedAsFixture() {
+        assertEquals(emptyList(), campus.validate())
+        assertEquals(DataStatus.FIXTURE, campus.meta.status)
+    }
+    @Test fun indoorRouteViaLiftIsAccessible() {
+        val r = assertNotNull(Router.shortest(campus.graph, "gate", "r101", RoutePrefs(accessibleOnly = true)))
+        assertTrue("lift0" in r.nodeIds && "stair0" !in r.nodeIds)
+        val stairs = assertNotNull(Router.shortest(campus.graph, "gate", "r101"))
+        assertTrue(stairs.distance <= r.distance + 1)
+    }
+    @Test fun qrLookup() { assertEquals("hall0", campus.qrNode(" AP-FIX-HALL0 ")); assertNull(campus.qrNode("nope")) }
+    @Test fun invalidDataDetected() {
+        val bad = campus.copy(places = campus.places + Place("x", "X", Category.OTHER, "ghost"))
+        assertTrue(bad.validate().any { "ghost" in it })
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AP" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ap_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="ap_bg">#F6F8FB</color>
+    <color name="ap_icon_bg">#0B57D0</color>
+</resources>
