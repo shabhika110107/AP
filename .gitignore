@@ -9,3 +9,7 @@ keystore.properties
 release/
 captures/
 .DS_Store
+.kotlin/
+build.log
+emu.log
+shot*.png

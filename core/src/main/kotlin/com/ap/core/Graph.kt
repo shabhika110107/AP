@@ -26,7 +26,8 @@ data class Edge(
     /** Explicit length in metres; computed from coordinates when null (not for floor changes). */
     val length: Double? = null,
     /** True only when verified step-free. */
-    val accessible: Boolean = true,
+    /** Step-free ONLY if surveyed and confirmed. Unverified edges default to not accessible. */
+    val accessible: Boolean = false,
     val blocked: Boolean = false,
     val oneWay: Boolean = false,
 )

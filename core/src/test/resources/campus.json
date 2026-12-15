@@ -2,6 +2,7 @@
   "meta": { "name": "TEST FIXTURE - not real campus data", "status": "FIXTURE", "version": "fixture-1",
             "note": "Synthetic layout for development. Replace with surveyed SECE data.",
             "centerLat": 11.0005, "centerLng": 77.0010, "defaultZoom": 18.0 },
+  "boundary": [[76.9990,10.9990],[77.0030,10.9990],[77.0030,11.0020],[76.9990,11.0020]],
   "buildings": [
     { "id": "MAIN", "name": "Fixture Block", "floors": [0, 1],
       "footprint": [[77.0016,11.0004],[77.0024,11.0004],[77.0024,11.0012],[77.0016,11.0012],[77.0016,11.0004]] }
@@ -20,17 +21,17 @@
     { "id": "cafe", "lat": 11.0000, "lng": 77.0018, "name": "Fixture Cafe" }
   ],
   "edges": [
-    { "from": "gate", "to": "j1", "type": "ROAD" },
-    { "from": "j1", "to": "j2" },
-    { "from": "j2", "to": "door", "type": "ENTRANCE" },
-    { "from": "door", "to": "hall0", "type": "CORRIDOR" },
-    { "from": "hall0", "to": "stair0", "type": "CORRIDOR" },
-    { "from": "hall0", "to": "lift0", "type": "CORRIDOR" },
+    { "from": "gate", "to": "j1", "type": "ROAD", "accessible": true },
+    { "from": "j1", "to": "j2", "accessible": true },
+    { "from": "j2", "to": "door", "type": "ENTRANCE", "accessible": true },
+    { "from": "door", "to": "hall0", "type": "CORRIDOR", "accessible": true },
+    { "from": "hall0", "to": "stair0", "type": "CORRIDOR", "accessible": true },
+    { "from": "hall0", "to": "lift0", "type": "CORRIDOR", "accessible": true },
     { "from": "stair0", "to": "stair1", "type": "STAIRS", "length": 6.0, "accessible": false },
-    { "from": "lift0", "to": "lift1", "type": "LIFT", "length": 5.0 },
-    { "from": "stair1", "to": "r101", "type": "CORRIDOR" },
-    { "from": "lift1", "to": "r101", "type": "CORRIDOR" },
-    { "from": "j1", "to": "cafe", "type": "PATH" }
+    { "from": "lift0", "to": "lift1", "type": "LIFT", "length": 5.0, "accessible": true },
+    { "from": "stair1", "to": "r101", "type": "CORRIDOR", "accessible": true },
+    { "from": "lift1", "to": "r101", "type": "CORRIDOR", "accessible": true },
+    { "from": "j1", "to": "cafe", "type": "PATH", "accessible": true }
   ],
   "places": [
     { "id": "p-main", "name": "Fixture Block", "category": "BUILDING", "nodeId": "door", "aliases": ["Main Block"], "building": "MAIN", "description": "Test building" },

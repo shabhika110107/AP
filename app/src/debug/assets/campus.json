@@ -1,0 +1,43 @@
+{
+  "meta": { "name": "TEST FIXTURE - not real campus data", "status": "FIXTURE", "version": "fixture-1",
+            "note": "Synthetic layout for development. Replace with surveyed SECE data.",
+            "centerLat": 11.0005, "centerLng": 77.0010, "defaultZoom": 18.0 },
+  "boundary": [[76.9990,10.9990],[77.0030,10.9990],[77.0030,11.0020],[76.9990,11.0020]],
+  "buildings": [
+    { "id": "MAIN", "name": "Fixture Block", "floors": [0, 1],
+      "footprint": [[77.0016,11.0004],[77.0024,11.0004],[77.0024,11.0012],[77.0016,11.0012],[77.0016,11.0004]] }
+  ],
+  "nodes": [
+    { "id": "gate", "lat": 11.0000, "lng": 77.0000, "name": "Fixture Gate" },
+    { "id": "j1", "lat": 11.0000, "lng": 77.0010, "name": "Fixture Junction" },
+    { "id": "j2", "lat": 11.0008, "lng": 77.0010 },
+    { "id": "door", "lat": 11.0008, "lng": 77.0016, "building": "MAIN", "floor": 0, "name": "Fixture Door" },
+    { "id": "hall0", "lat": 11.0008, "lng": 77.0020, "building": "MAIN", "floor": 0, "name": "Ground Hall" },
+    { "id": "stair0", "lat": 11.0008, "lng": 77.0022, "building": "MAIN", "floor": 0, "name": "Stairs" },
+    { "id": "stair1", "lat": 11.0008, "lng": 77.0022, "building": "MAIN", "floor": 1, "name": "Stairs" },
+    { "id": "lift0", "lat": 11.0006, "lng": 77.0020, "building": "MAIN", "floor": 0, "name": "Lift" },
+    { "id": "lift1", "lat": 11.0006, "lng": 77.0020, "building": "MAIN", "floor": 1, "name": "Lift" },
+    { "id": "r101", "lat": 11.0010, "lng": 77.0022, "building": "MAIN", "floor": 1, "name": "Room F101" },
+    { "id": "cafe", "lat": 11.0000, "lng": 77.0018, "name": "Fixture Cafe" }
+  ],
+  "edges": [
+    { "from": "gate", "to": "j1", "type": "ROAD", "accessible": true },
+    { "from": "j1", "to": "j2", "accessible": true },
+    { "from": "j2", "to": "door", "type": "ENTRANCE", "accessible": true },
+    { "from": "door", "to": "hall0", "type": "CORRIDOR", "accessible": true },
+    { "from": "hall0", "to": "stair0", "type": "CORRIDOR", "accessible": true },
+    { "from": "hall0", "to": "lift0", "type": "CORRIDOR", "accessible": true },
+    { "from": "stair0", "to": "stair1", "type": "STAIRS", "length": 6.0, "accessible": false },
+    { "from": "lift0", "to": "lift1", "type": "LIFT", "length": 5.0, "accessible": true },
+    { "from": "stair1", "to": "r101", "type": "CORRIDOR", "accessible": true },
+    { "from": "lift1", "to": "r101", "type": "CORRIDOR", "accessible": true },
+    { "from": "j1", "to": "cafe", "type": "PATH", "accessible": true }
+  ],
+  "places": [
+    { "id": "p-main", "name": "Fixture Block", "category": "BUILDING", "nodeId": "door", "aliases": ["Main Block"], "building": "MAIN", "description": "Test building" },
+    { "id": "p-101", "name": "Room F101", "category": "CLASSROOM", "nodeId": "r101", "building": "MAIN", "floor": 1 },
+    { "id": "p-cafe", "name": "Fixture Cafe", "category": "FOOD", "nodeId": "cafe", "aliases": ["Canteen"] },
+    { "id": "p-gate", "name": "Fixture Gate", "category": "ENTRANCE", "nodeId": "gate" }
+  ],
+  "qr": [ { "code": "AP-FIX-HALL0", "nodeId": "hall0" }, { "code": "AP-FIX-DOOR", "nodeId": "door" } ]
+}

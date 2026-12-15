@@ -11,7 +11,7 @@ object Fixture {
         Node("E", 10.9990, 77.0010),
     )
     val edges = listOf(
-        Edge("A", "B"), Edge("B", "C"), Edge("A", "D", accessible = false), Edge("D", "C"), Edge("B", "E"),
+        Edge("A", "B", accessible = true), Edge("B", "C", accessible = true), Edge("A", "D", accessible = false), Edge("D", "C", accessible = true), Edge("B", "E", accessible = true),
     )
     val graph = Graph(nodes, edges)
 }
